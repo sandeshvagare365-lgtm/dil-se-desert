@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dil Se Dessert | Not just desserts... it's a feeling</title>
+  <meta name="description" content="Dil Se Dessert - Not just desserts... it's a feeling. Handmade premium desserts with a warm and romantic boutique touch.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWix+LLJAJ9/2PKZ5QiAj6Ta86w+fsb2TkR4j8gYchf3VnY5P7hR9E4M9M8nA5f9fG8f0g==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="home" class="hero-section">
+    <nav class="navbar">
+      <div class="container nav-inner">
+        <a class="logo" href="#home" aria-label="Dil Se Dessert home">
+          <img src="images/logo.jpeg" alt="Dil Se Dessert logo">
+          <span class="brand-name">Dil Se Dessert</span>
+        </a>
+        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+        <ul class="nav-links">
+          <li><a class="nav-link active" href="#home">Home</a></li>
+          <li><a class="nav-link" href="#menu">Menu</a></li>
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+          <li><a class="btn btn-zomato btn-small zomato-trigger" href="#">Order on Zomato 🍽️</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="container hero-grid reveal">
+      <div class="hero-text">
+        <p class="eyebrow">Not just desserts... it's a feeling</p>
+        <h1>Dil Se Dessert</h1>
+        <p>
+          Crafted with warmth, romance, and handmade care, every dessert is designed to make your moments sweeter and unforgettable.
+        </p>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="#menu">Explore Menu</a>
+          <a class="btn btn-zomato zomato-trigger" href="#">Order on Zomato 🍽️</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-video-ring">
+          <video
+            class="hero-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=900&q=80"
+            aria-label="Luxury dessert showcase video">
+            <source src="background.mp4" type="video/mp4">
+          </video>
+          <div class="hero-video-overlay" aria-hidden="true"></div>
+        </div>
+        <div class="badge badge-top">4.9★ Loved by Locals</div>
+        <div class="badge badge-bottom">Freshly Handmade Daily</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="stats section reveal">
+      <div class="container stats-grid">
+        <article class="stat-card"><h3>500+</h3><p>Happy Customers</p></article>
+        <article class="stat-card"><h3>40+</h3><p>Menu Items</p></article>
+        <article class="stat-card"><h3>100%</h3><p>Handmade</p></article>
+      </div>
+    </section>
+
+    <section class="featured section reveal">
+      <div class="container">
+        <p class="section-tag">SIGNATURE PICKS</p>
+        <h2 class="section-title">Featured Desserts</h2>
+        <div class="featured-grid">
+          <a class="featured-card-link zomato-trigger" href="#" aria-label="Order Lotus Biscoff on Zomato">
+            <article class="featured-card">
+              <img id="biscoff-img-display" src="images/lotus_biscoff.jpeg" alt="Lotus Biscoff">
+              <h3>Lotus Biscoff</h3>
+              <p>Rich, creamy &amp; irresistible</p>
+            </article>
+          </a>
+          <a class="featured-card-link zomato-trigger" href="#" aria-label="Order Triple Choco Delight on Zomato">
+            <article class="featured-card">
+              <img id="choco-img-display" src="images/tripple_choco.jpeg" alt="Triple Choco Delight">
+              <h3>Triple Choco Delight</h3>
+              <p>For true chocolate lovers</p>
+            </article>
+          </a>
+          <a class="featured-card-link zomato-trigger" href="#" aria-label="Order Strawberry SPL on Zomato">
+            <article class="featured-card">
+              <img id="strawberry-img-display" src="images/strawberry_SPL.jpeg" alt="Strawberry SPL">
+              <h3>Strawberry SPL</h3>
+              <p>Fresh, fruity &amp; indulgent</p>
+            </article>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section combo-section reveal">
+      <div class="container">
+        <div class="combo-card">
+          <div class="combo-content">
+            <p class="combo-eyebrow">Limited Time</p>
+            <h2 id="combo-title-display">Special Combo Offer</h2>
+            <p id="combo-desc-display" class="combo-description">Special Combo Offer</p>
+            <p class="combo-price">₹159/-</p>
+            <ul class="combo-list">
+              <li>Veg Cheese Grilled Sandwich</li>
+              <li>Peri Peri Fries</li>
+              <li>
+                Choose One Dessert Bowl:
+                <ul class="combo-sublist">
+                  <li>Dark Choco Shot</li>
+                  <li>Triple Choco Delight</li>
+                  <li>Oreo Boom</li>
+                  <li>KitKat Break Bowl</li>
+                </ul>
+              </li>
+            </ul>
+            <a class="btn btn-zomato combo-cta zomato-trigger" href="#">Order Now on Zomato</a>
+          </div>
+          <div class="combo-image-wrap">
+            <img id="combo-img-display" class="combo-image" src="images/combo_offerphoto.jpeg" alt="Special combo offer with sandwich, fries, and dessert bowl">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="section menu-section reveal">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Our Menu</p>
+          <h2 id="admin-menu-heading">Premium Selection, Crafted with Dil</h2>
+          <p id="admin-menu-description" class="menu-intro">Explore our signature treats and savory bites, curated for rich flavor, elegant presentation, and everyday indulgence.</p>
+        </div>
+
+        <div class="menu-grid">
+          <article class="menu-card">
+            <div class="menu-card-title">
+              <h3>Bowls Hub</h3>
+              <p>Junior / Senior</p>
+            </div>
+            <ul class="menu-list">
+              <li><span>Dark Choco Shot</span><strong>50 / 80</strong></li>
+              <li><span>Triple Choco Delight</span><strong>70 / 100</strong></li>
+              <li><span>Kit-Kat Break</span><strong>70 / 100</strong></li>
+              <li><span>Oreo Boom</span><strong>70 / 100</strong></li>
+              <li><span>Heavenly Nutella</span><strong>100 / 130</strong></li>
+              <li><span>Strawberry SPL</span><strong>130 / 160</strong></li>
+              <li><span>Rasmalai</span><strong>130 / 160</strong></li>
+              <li><span>Lottus Biscoff</span><strong>130 / 160</strong></li>
+            </ul>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-title">
+              <h3>Waffle Sticks</h3>
+              <p>Classic flavor range</p>
+            </div>
+            <ul class="menu-list">
+              <li><span>Dark Chocolate</span><strong>80</strong></li>
+              <li><span>Triple Chocolate</span><strong>85</strong></li>
+              <li><span>Kit Kat</span><strong>85</strong></li>
+              <li><span>Oreo</span><strong>85</strong></li>
+              <li><span>Nutella</span><strong>90</strong></li>
+              <li><span>Strawberry</span><strong>100</strong></li>
+              <li><span>Lottus Biscoff</span><strong>100</strong></li>
+            </ul>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-title">
+              <h3>Sandwich</h3>
+              <p>Freshly prepared</p>
+            </div>
+            <ul class="menu-list">
+              <li><span>Veg Sandwich</span><strong>50</strong></li>
+              <li><span>Veg Grilled Sandwich</span><strong>60</strong></li>
+              <li><span>Veg Cheese Grilled</span><strong>70</strong></li>
+              <li><span>Corn Cheese Grilled</span><strong>70</strong></li>
+              <li><span>Tandoor Paneer Grilled</span><strong>90</strong></li>
+            </ul>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-title">
+              <h3>Waffle Sandwich</h3>
+              <p>Rich and indulgent</p>
+            </div>
+            <ul class="menu-list">
+              <li><span>Dark Chocolate</span><strong>100</strong></li>
+              <li><span>Triple Chocolate</span><strong>130</strong></li>
+              <li><span>Nutella</span><strong>140</strong></li>
+            </ul>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-title">
+              <h3>Snacks</h3>
+              <p>Crispy favorites</p>
+            </div>
+            <ul class="menu-list">
+              <li><span>Fries</span><strong>50</strong></li>
+              <li><span>Fries Cheese Potato Balls</span><strong>50</strong></li>
+              <li><span>Crispy Cheese Aloo Tikki</span><strong>50</strong></li>
+              <li><span>Crispy Cheese Sticks</span><strong>50</strong></li>
+            </ul>
+          </article>
+
+          <article class="menu-card">
+            <div class="menu-card-title">
+              <h3>Maggi Kitchen 🍜</h3>
+              <p>HOT AND COMFORTING</p>
+            </div>
+            <ul class="menu-list">
+              <li><span>Plain Maggi</span><strong>₹35</strong></li>
+              <li><span>Plain Veg Maggi</span><strong>₹40</strong></li>
+              <li><span>Cheese Maggi</span><strong>₹45</strong></li>
+              <li><span>Creamy Veg Cheese Maggi</span><strong>₹50</strong></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section why-section reveal">
+      <div class="container why-grid">
+        <div class="why-image">
+          <img id="admin-about-image" src="images/cake.jpeg" alt="Delicious chocolate cake">
+        </div>
+        <div class="why-text">
+          <p class="eyebrow">Why Choose Us</p>
+          <h2>Made with heart, served with premium care</h2>
+          <ul>
+            <li>Fresh ingredients selected daily for authentic flavor.</li>
+            <li>Handmade desserts prepared with artisanal precision.</li>
+            <li>A warm, quality-first experience in every order.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Reviews</p>
+          <h2>What our customers feel</h2>
+        </div>
+        <div class="review-grid">
+          <article class="review-card">
+            <p>"Every bite feels handmade with love. The rose pastries are unforgettable."</p>
+            <h4>- Aarya S.</h4>
+          </article>
+          <article class="review-card">
+            <p>"Perfect sweetness and premium quality. My go-to place for celebrations."</p>
+            <h4>- Neha P.</h4>
+          </article>
+          <article class="review-card">
+            <p>"Beautiful presentation, rich flavors, and always fresh. Truly a feeling!"</p>
+            <h4>- Karan M.</h4>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta section reveal">
+      <div class="container cta-box">
+        <h2>Ready for a dessert that feels like love?</h2>
+        <a class="btn btn-zomato zomato-trigger" href="#">Order on Zomato 🍽️</a>
+      </div>
+    </section>
+
+    <section id="contact" class="section reveal">
+      <div class="container contact-grid">
+        <div class="contact-card">
+          <p class="eyebrow">Contact</p>
+          <h2>Dil Se Dessert</h2>
+          <p><strong>Address:</strong> Dil Se Dessert, 1ST GATE, near RIT COLLEGE, opposite to SEASON HOTEL, Rajaramnagar, Urun-Ishwarpur, Maharashtra 415409</p>
+          <p><strong>Phone:</strong> <a href="tel:7098447711">7098447711</a></p>
+          <p><strong>Email:</strong> <a class="contact-email" href="mailto:dilsedessert98@gmail.com">dilsedessert98@gmail.com</a></p>
+          <p><strong>Opening Hours:</strong> 9 AM – 11 PM</p>
+          <p><strong>Ordering:</strong> Only through Zomato</p>
+        </div>
+        <div class="map-card">
+          <iframe
+            title="Dil Se Dessert near RIT College Maharashtra"
+            src="https://www.google.com/maps?q=Dil+Se+Dessert+near+RIT+College+Maharashtra&output=embed"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="container">
+        <div class="hours-highlight">
+          <i class="fa-regular fa-clock" aria-hidden="true"></i>
+          <span>Opening Hours: 9 AM – 11 PM</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="container">
+        <div class="feedback-card">
+          <p class="eyebrow">Feedback</p>
+          <h2>Rate your experience</h2>
+          <div class="star-rating" id="star-rating" aria-label="Rating out of five stars">
+            <button type="button" class="star-btn" data-rating="1" aria-label="Rate 1 star">★</button>
+            <button type="button" class="star-btn" data-rating="2" aria-label="Rate 2 stars">★</button>
+            <button type="button" class="star-btn" data-rating="3" aria-label="Rate 3 stars">★</button>
+            <button type="button" class="star-btn" data-rating="4" aria-label="Rate 4 stars">★</button>
+            <button type="button" class="star-btn" data-rating="5" aria-label="Rate 5 stars">★</button>
+          </div>
+          <textarea id="feedback-review" class="feedback-textarea" rows="3" placeholder="Share your thoughts..."></textarea>
+          <button id="feedback-submit" class="btn btn-primary" type="button">Submit Feedback</button>
+          <p id="feedback-message" class="feedback-message" aria-live="polite"></p>
+          <div class="last-feedback">
+            <h3>Last Feedback</h3>
+            <p id="last-feedback-rating">Rating: Not submitted yet</p>
+            <p id="last-feedback-review">Review: Not submitted yet</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Dil Se Dessert</h3>
+        <p>Not just desserts... it's a feeling</p>
+      </div>
+      <div>
+        <p>Dil Se Dessert, 1ST GATE, near RIT COLLEGE, opposite to SEASON HOTEL, Rajaramnagar, Urun-Ishwarpur, Maharashtra 415409</p>
+      </div>
+      <div>
+        <p>Phone: <a href="tel:7098447711">7098447711</a></p>
+        <p>Hours: 9 AM – 11 PM</p>
+        <p>Email: <a class="footer-email" href="mailto:dilsedessert98@gmail.com">dilsedessert98@gmail.com</a></p>
+        <a id="admin-instagram-link" class="instagram-btn" href="https://www.instagram.com/dil__se__dessert?utm_source=qr&igsh=YThmZjFsd29rZmcy" target="_blank" rel="noopener noreferrer" aria-label="Follow Dil Se Dessert on Instagram">
+          <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          <span>Follow us on Instagram</span>
+        </a>
+      </div>
+    </div>
+    <p class="copyright">© <span id="year"></span> Dil Se Dessert. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

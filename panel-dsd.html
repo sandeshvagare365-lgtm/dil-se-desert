@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dil Se Dessert Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --bg-soft: #151515;
+      --gold: #d4af37;
+      --text: #f5f5f5;
+      --text-soft: #c6c6c6;
+      --border: rgba(212, 175, 55, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Poppins, sans-serif;
+      background: linear-gradient(180deg, #090909, #121212);
+      color: var(--text);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 1.2rem;
+    }
+
+    .panel {
+      width: min(620px, 100%);
+      background: linear-gradient(155deg, rgba(20, 20, 20, 0.95), rgba(30, 24, 16, 0.9));
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.4rem;
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    h1 {
+      font-family: "Playfair Display", serif;
+      color: #f7e9be;
+      margin-bottom: 0.35rem;
+    }
+
+    .subtext {
+      color: var(--text-soft);
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .login-box,
+    .admin-box {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .admin-box {
+      display: none;
+    }
+
+    label {
+      font-size: 0.9rem;
+      color: #efd998;
+      margin-bottom: 0.2rem;
+      display: block;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.72rem 0.78rem;
+      border-radius: 0.6rem;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: #101010;
+      color: var(--text);
+      font: inherit;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+    }
+
+    .btn {
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      background: #14120d;
+      color: #f8e7b3;
+      padding: 0.65rem 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px) scale(1.03);
+      background: #19150c;
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.35);
+    }
+
+    .message {
+      min-height: 1.3rem;
+      font-size: 0.92rem;
+      color: #f0db9d;
+      margin-top: 0.2rem;
+    }
+
+    .error {
+      color: #ff8a8a;
+    }
+  </style>
+</head>
+<body>
+  <section class="panel">
+    <h1>Admin Panel</h1>
+    <p class="subtext">Update key website content and save it to local storage.</p>
+
+    <div class="login-box" id="login-box">
+      <label for="admin-password">Enter admin password</label>
+      <input id="admin-password" type="password" placeholder="Password">
+      <button id="login-btn" class="btn" type="button">Login</button>
+      <p id="login-message" class="message"></p>
+    </div>
+
+    <form class="admin-box" id="admin-form">
+      <div>
+        <label for="heading-input">Heading text</label>
+        <input id="heading-input" type="text">
+      </div>
+      <div>
+        <label for="description-input">Description text</label>
+        <input id="description-input" type="text">
+      </div>
+      <div>
+        <label for="image-input">Image URL</label>
+        <input id="image-input" type="text" placeholder="cake.jpeg">
+      </div>
+      <div>
+        <label for="instagram-input">Instagram link</label>
+        <input id="instagram-input" type="url">
+      </div>
+      <button class="btn" type="submit">Save</button>
+      <p id="save-message" class="message"></p>
+    </form>
+  </section>
+
+  <script>
+    const PASSWORD = "admin123";
+    const STORAGE_KEY = "siteData";
+    const defaults = {
+      heading: "Premium Selection, Crafted with Dil",
+      description:
+        "Explore our signature treats and savory bites, curated for rich flavor, elegant presentation, and everyday indulgence.",
+      imageUrl: "cake.jpeg",
+      instagramUrl: "https://www.instagram.com/dil__se__dessert?utm_source=qr&igsh=YThmZjFsd29rZmcy",
+    };
+
+    const loginBox = document.querySelector("#login-box");
+    const loginBtn = document.querySelector("#login-btn");
+    const passwordInput = document.querySelector("#admin-password");
+    const loginMessage = document.querySelector("#login-message");
+    const adminForm = document.querySelector("#admin-form");
+    const headingInput = document.querySelector("#heading-input");
+    const descriptionInput = document.querySelector("#description-input");
+    const imageInput = document.querySelector("#image-input");
+    const instagramInput = document.querySelector("#instagram-input");
+    const saveMessage = document.querySelector("#save-message");
+
+    const getSavedData = () => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaults };
+        const parsed = JSON.parse(raw);
+        return {
+          heading: parsed.heading || defaults.heading,
+          description: parsed.description || defaults.description,
+          imageUrl: parsed.imageUrl || defaults.imageUrl,
+          instagramUrl: parsed.instagramUrl || defaults.instagramUrl,
+        };
+      } catch (error) {
+        return { ...defaults };
+      }
+    };
+
+    const fillForm = () => {
+      const data = getSavedData();
+      headingInput.value = data.heading;
+      descriptionInput.value = data.description;
+      imageInput.value = data.imageUrl;
+      instagramInput.value = data.instagramUrl;
+    };
+
+    loginBtn.addEventListener("click", () => {
+      if (passwordInput.value !== PASSWORD) {
+        loginMessage.textContent = "Invalid password";
+        loginMessage.classList.add("error");
+        return;
+      }
+
+      loginMessage.textContent = "";
+      loginMessage.classList.remove("error");
+      loginBox.style.display = "none";
+      adminForm.style.display = "grid";
+      fillForm();
+    });
+
+    adminForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const data = {
+        heading: headingInput.value.trim() || defaults.heading,
+        description: descriptionInput.value.trim() || defaults.description,
+        imageUrl: imageInput.value.trim() || defaults.imageUrl,
+        instagramUrl: instagramInput.value.trim() || defaults.instagramUrl,
+      };
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      saveMessage.textContent = "Changes saved successfully";
+    });
+  </script>
+</body>
+</html>
